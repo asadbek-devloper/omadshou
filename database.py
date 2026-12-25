@@ -2,11 +2,12 @@ import sqlite3
 
 DB_NAME = "omad_shou.db"
 
+
 def connect():
     return sqlite3.connect(DB_NAME)
 
-def create_tables():
 
+def create_tables():
     db = connect()
     cursor = db.cursor()
 
@@ -14,7 +15,7 @@ def create_tables():
         CREATE TABLE IF NOT EXISTS users (
             user_id INTEGER PRIMARY KEY,
             username TEXT,
-            spins INTEGER DEFAULT 3,
+            spins INTEGER DEFAULT 20,
             points INTEGER DEFAULT 0,
             referrals INTEGER DEFAULT 0
         )
@@ -22,6 +23,7 @@ def create_tables():
 
     db.commit()
     db.close()
+
 
 def add_user(user_id, username):
     db = connect()
@@ -34,6 +36,7 @@ def add_user(user_id, username):
 
     db.commit()
     db.close()
+
 
 def use_spin(user_id):
     db = connect()
@@ -50,3 +53,15 @@ def use_spin(user_id):
     db.close()
 
     return success
+
+def set_spins(user_id, amount=20):
+    db = connect()
+    cursor = db.cursor()
+
+    cursor.execute(
+        "UPDATE users SET spins = ? WHERE user_id = ?",
+        (amount, user_id)
+    )
+
+    db.commit()
+    db.close()
