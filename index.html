@@ -16,7 +16,22 @@
 .panel{margin-top:14px;padding:14px;border-radius:20px;background:#32117c;border:1px solid #8059d2;box-shadow:0 7px 18px #08001e66}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;padding:12px 4px;border-radius:14px;background:#1b0b4d;border:1px solid #7650bd}.stat b{display:block;color:var(--gold);font-size:20px;margin-top:5px}.stat span{font-size:11px;color:#d7c9ff}
 .wheel-wrap{position:relative;width:min(88vw,390px);aspect-ratio:1;margin:22px auto 18px;display:grid;place-items:center}
-.wheel{width:100%;height:100%;border-radius:50%;border:10px solid #f5c94e;box-shadow:0 0 0 7px #4b218c,0 0 25px #ffdc6b88;position:relative;overflow:hidden;background:conic-gradient(#19a66d 0 30deg,#ffd34e 30deg 60deg,#178eaa 60deg 90deg,#e94a91 90deg 120deg,#276ac4 120deg 150deg,#202033 150deg 180deg,#f39a24 180deg 210deg,#4b2b9c 210deg 240deg,#18a66d 240deg 270deg,#d43b4e 270deg 300deg,#f5d64c 300deg 330deg,#178eaa 330deg 360deg);transition:transform 4s cubic-bezier(.12,.72,.12,1)}
+.wheel{width:100%;height:100%;border-radius:50%;border:10px solid #f5c94e;box-shadow:0 0 0 7px #4b218c,0 0 25px #ffdc6b88;position:relative;overflow:hidden;background: conic-gradient(
+  #19a66d 0deg 25.714deg,
+  #ffd34e 25.714deg 51.428deg,
+  #178eaa 51.428deg 77.142deg,
+  #e94a91 77.142deg 102.856deg,
+  #276ac4 102.856deg 128.570deg,
+  #f39a24 128.570deg 154.284deg,
+  #4b2b9c 154.284deg 180deg,
+  #18a66d 180deg 205.714deg,
+  #d43b4e 205.714deg 231.428deg,
+  #f5d64c 231.428deg 257.142deg,
+  #178eaa 257.142deg 282.856deg,
+  #e94a91 282.856deg 308.570deg,
+  #276ac4 308.570deg 334.284deg,
+  #f39a24 334.284deg 360deg
+);;transition:transform 4s cubic-bezier(.12,.72,.12,1)}
 .wheel:after{content:"OMAD\\A SHOU";white-space:pre;position:absolute;inset:35%;border-radius:50%;background:radial-gradient(#fbdc68,#d18a16 60%,#54238e 62%);border:6px solid #ffdf69;display:grid;place-items:center;text-align:center;font-weight:900;color:#fff;text-shadow:1px 2px #7a3600;font-size:14px;line-height:1.1}
 .labels{position:absolute;inset:0;pointer-events:none}.labels span{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-size:12px;font-weight:900;text-shadow:0 2px 3px #000; transform-origin:50% 180px}
 .pointer{position:absolute;top:-12px;z-index:2;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:42px solid #ff405b;filter:drop-shadow(0 3px 3px #000)}
@@ -37,7 +52,8 @@ input{width:100%;padding:12px;border-radius:12px;border:1px solid #9870ef;backgr
    <div class="stat"><span>Bonus ball</span><b id="points">0</b></div>
    <div class="stat"><span>Takliflar</span><b id="invites">0</b></div>
   </div>
-  <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" class="wheel"></div></div>
+  <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" class="wheel"></div>
+<div class="labels" id="labels"></div></div>
   <button id="spin" class="spin">AYLANTIRISH</button>
   <div class="note" id="message">3 ta bepul imkoniyatingiz bor</div>
  </section>
@@ -72,15 +88,40 @@ let spinning = false;
 const API = "https://omadshou-api.onrender.com";
 
 const prizes = [
-    "+1 bonus ball",
-    "Yana urinib ko‘ring",
-    "+2 bonus ball",
-    "Omad kulib boqdi!",
-    "+3 bonus ball",
-    "Ajoyib!"
+    "20 000",
+    "25 000",
+    "30 000",
+    "35 000",
+    "40 000",
+    "45 000",
+    "50 000",
+    "+1 O'YIN",
+    "70 000",
+    "50 000",
+    "80 000",
+    "BO'SH",
+    "100 000",
+    "150 000"
 ];
-
+const labels = document.getElementById("labels");
 const wheel = document.getElementById("wheel");
+
+prizes.forEach((prize, index) => {
+    const span = document.createElement("span");
+    span.textContent = prize;
+
+    const angle = index * (360 / 14) + (180 / 14);
+    const radius = wheel.clientWidth * 0.36;
+
+    span.style.position = "absolute";
+    span.style.left = "50%";
+    span.style.top = "50%";
+    span.style.transform =
+        `translate(-50%, -50%) rotate(${angle}deg) translateY(-${radius}px) rotate(-${angle}deg)`;
+
+    labels.appendChild(span);
+});
+
 const spinButton = document.getElementById("spin");
 const message = document.getElementById("message");
 
@@ -183,7 +224,7 @@ spinButton.addEventListener("click", async () => {
 
         const idx = Math.floor(Math.random() * prizes.length);
 
-        rotation += 1440 + (360 / 6) * idx + Math.random() * 30;
+       rotation += 1440 + (360 / 14) * idx + Math.random() * 20;
         wheel.style.transform = `rotate(${rotation}deg)`;
 
         message.textContent = "Baraban aylanmoqda...";
