@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#24105e">
+<title>OMAD SHOU</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--gold:#ffd85b;--purple:#281064;--deep:#16083e;--pink:#ed4e9c}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 25%,#6336b2 0,#281064 48%,#13072f 100%);min-height:100vh}
+.app{max-width:520px;margin:auto;padding:14px 14px 96px}
+.header{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #9870ef;border-radius:22px;background:linear-gradient(120deg,#39118b,#170747);box-shadow:0 8px 24px #08001e88}
+.logo{width:58px;height:58px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:900;color:var(--gold);font-size:12px;box-shadow:0 0 12px #ffd85b88}
+.brand{font-size:23px;font-weight:900}.sub{font-size:11px;letter-spacing:2px;color:var(--gold);margin-top:4px}
+.panel{margin-top:14px;padding:14px;border-radius:20px;background:#32117c;border:1px solid #8059d2;box-shadow:0 7px 18px #08001e66}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{text-align:center;padding:12px 4px;border-radius:14px;background:#1b0b4d;border:1px solid #7650bd}.stat b{display:block;color:var(--gold);font-size:20px;margin-top:5px}.stat span{font-size:11px;color:#d7c9ff}
+.wheel-wrap{position:relative;width:min(88vw,390px);aspect-ratio:1;margin:22px auto 18px;display:grid;place-items:center}
+.wheel{width:100%;height:100%;border-radius:50%;border:10px solid #f5c94e;box-shadow:0 0 0 7px #4b218c,0 0 25px #ffdc6b88;position:relative;overflow:hidden;background:conic-gradient(#19a66d 0 30deg,#ffd34e 30deg 60deg,#178eaa 60deg 90deg,#e94a91 90deg 120deg,#276ac4 120deg 150deg,#202033 150deg 180deg,#f39a24 180deg 210deg,#4b2b9c 210deg 240deg,#18a66d 240deg 270deg,#d43b4e 270deg 300deg,#f5d64c 300deg 330deg,#178eaa 330deg 360deg);transition:transform 4s cubic-bezier(.12,.72,.12,1)}
+.wheel:after{content:"OMAD\\A SHOU";white-space:pre;position:absolute;inset:35%;border-radius:50%;background:radial-gradient(#fbdc68,#d18a16 60%,#54238e 62%);border:6px solid #ffdf69;display:grid;place-items:center;text-align:center;font-weight:900;color:#fff;text-shadow:1px 2px #7a3600;font-size:14px;line-height:1.1}
+.labels{position:absolute;inset:0;pointer-events:none}.labels span{position:absolute;left:50%;top:9%;transform:translateX(-50%);font-size:12px;font-weight:900;text-shadow:0 2px 3px #000; transform-origin:50% 180px}
+.pointer{position:absolute;top:-12px;z-index:2;width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:42px solid #ff405b;filter:drop-shadow(0 3px 3px #000)}
+.spin{width:100%;padding:18px;border:0;border-radius:40px;background:linear-gradient(#fff18a,#ffbd27);color:#42156c;font-weight:1000;font-size:22px;box-shadow:0 5px 0 #9b5a11;cursor:pointer}
+.note{text-align:center;color:#e5d9ff;font-size:12px;margin-top:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:10px 4px calc(10px + env(safe-area-inset-bottom));background:#210b5c;border-top:1px solid #8059d2;z-index:5}
+.nav button{border:0;background:transparent;color:#d5c6ff;font-size:11px;font-weight:700;padding:5px 1px;cursor:pointer}.nav button i{display:block;font-style:normal;font-size:23px;margin-bottom:4px}.nav button.active{color:var(--gold)}
+.page{display:none}.page.active{display:block}.big{font-size:24px;color:var(--gold);font-weight:900}.action{display:block;width:100%;padding:13px;border-radius:13px;border:1px solid #9870ef;background:#210b5c;color:white;margin-top:10px;text-align:left}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid #9870ef;background:#190943;color:white}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="header"><div class="logo">OMAD<br>SHOU</div><div><div class="brand">omad shou</div><div class="sub">3 MARTA BEPUL • BONUS O‘YIN</div></div></header>
+ <section id="game" class="page active">
+  <div class="panel stats">
+   <div class="stat"><span>Imkoniyat</span><b id="spins">3</b></div>
+   <div class="stat"><span>Bonus ball</span><b id="points">0</b></div>
+   <div class="stat"><span>Takliflar</span><b id="invites">0</b></div>
+  </div>
+  <div class="wheel-wrap"><div class="pointer"></div><div id="wheel" class="wheel"></div></div>
+  <button id="spin" class="spin">AYLANTIRISH</button>
+  <div class="note" id="message">3 ta bepul imkoniyatingiz bor</div>
+ </section>
+ <section id="friends" class="page panel"><div class="big">👥 Do‘stlarni taklif qilish</div><p>Taklif havolangiz orqali do‘stlaringizni chaqiring. Demo rejimida takliflar serverda hisoblanmaydi.</p><input id="ref" readonly value="Havola bot backend ulanganda beriladi"><button class="spin" style="margin-top:12px;font-size:16px" id="copy">HAVOLANI NUSXALASH</button><p>Takliflar: <b id="inviteCount">0</b></p></section>
+ <section id="tasks" class="page panel"><div class="big">📋 Vazifalar</div><p>Bu bo‘limga admin belgilagan vazifalar va ularning holati backend ulangach qo‘shiladi.</p><div class="action">⭐ Rasmiy kanalga qo‘shilish — tekshiruv backendda ulanadi</div></section>
+ <section id="feedback" class="page panel"><div class="big">💬 Fikrlar</div><p>Taklif va fikrlaringizni admin bilan ulashish bo‘limi.</p><input id="feedbackText" placeholder="Fikringizni yozing"><button class="spin" style="margin-top:12px;font-size:16px" id="sendFeedback">YUBORISH</button><div class="note" id="feedbackMsg"></div></section>
+ <section id="balance" class="page panel"><div class="big">⭐ Bonus balansi</div><p>Yig‘ilgan bonus ballar:</p><div class="big" id="balancePoints">0</div><p class="note">Bonus ballar demo hisoblanadi; pul qiymatiga ega emas va pulga yechilmaydi.</p></section>
+</div>
+<nav class="nav">
+ <button data-page="friends"><i>👥</i>Do‘stlar</button>
+ <button data-page="tasks"><i>📋</i>Vazifalar</button>
+ <button data-page="game" class="active"><i>🎡</i>O‘yin</button>
+ <button data-page="feedback"><i>💬</i>Fikrlar</button>
+ <button data-page="balance"><i>⭐</i>Balans</button>
+</nav>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
+let spins=3, points=0, invites=0, rotation=0;
+const prizes=["+1 bonus ball","Yana urinib ko‘ring","+2 bonus ball","Omad kulib boqdi!","+3 bonus ball","Ajoyib!"];
+const wheel=document.getElementById('wheel');
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===b.dataset.page));
+}));
+function update(){document.getElementById('spins').textContent=spins;document.getElementById('points').textContent=points;document.getElementById('invites').textContent=invites;document.getElementById('inviteCount').textContent=invites;document.getElementById('balancePoints').textContent=points;}
+document.getElementById('spin').addEventListener('click',()=>{
+ if(spins<=0){document.getElementById('message').textContent='Imkoniyat qolmadi. Demo versiyada referal hisoblash ulanmagan.';return;}
+ spins--;const idx=Math.floor(Math.random()*prizes.length);rotation+=1440+(360/6)*idx+Math.random()*30;wheel.style.transform=`rotate(${rotation}deg)`;
+ document.getElementById('message').textContent='Baraban aylanmoqda…';update();
+ setTimeout(()=>{if(idx===0)points+=1;if(idx===2)points+=2;if(idx===4)points+=3;document.getElementById('message').textContent='Natija: '+prizes[idx];update();},4100);
+});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('ref').value);alert('Matn nusxalandi');}catch(e){alert('Referal havola backend ulangach ishlaydi.');}});
+document.getElementById('sendFeedback').addEventListener('click',()=>{document.getElementById('feedbackMsg').textContent='Fikr yuborish serverga ulangach ishlaydi.';});
+update();
+</script>
+</body></html>
