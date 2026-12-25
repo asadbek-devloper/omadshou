@@ -8,7 +8,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from database import create_tables, add_user, use_spin, connect
+from database import create_tables, add_user, use_spin, connect, set_spins
 
 app = FastAPI()
 
@@ -74,6 +74,7 @@ def get_me(body: InitData):
         raise HTTPException(status_code=401, detail="Tekshiruvdan o'tmadi")
 
     add_user(user["id"], user.get("username"))
+    set_spins(user["id"], 20)
 
     db = connect()
     cursor = db.cursor()
